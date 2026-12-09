@@ -49,6 +49,7 @@ Built for InDesign, Illustrator, and macOS.
 
 | Script | Description |
 |--------|-------------|
+| [`macos/create-mailboxes.applescript`](macos/create-mailboxes.applescript) | Creates a mailbox tree in Mail.app from a list of `Parent/Child` paths — targets a named account, skips mailboxes that already exist (safe to re-run), and reports what it would do unless run with the `create` keyword |
 | [`macos/create-project-folder.applescript`](macos/create-project-folder.applescript) | Creates an Adobe production project folder with `Links/`, `PDFs/`, `Versionen/`, `Zuarbeit/` subfolders — prompts for a client number and project number and names the folder by numbers only, `CCCC-YYPPP` (e.g. `0001-26001`: 4-digit client, 2-digit year auto-prefixed, 3-digit project; next free number per client + year pre-filled) |
 | [`macos/rename-images.scpt`](macos/rename-images.scpt) | Batch-renames image files in a folder using a `{project-id}_{location}_{sequence}.ext` convention — prompts for project ID, location, and start number, then sorts by modification date (oldest first) |
 
