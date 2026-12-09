@@ -85,12 +85,21 @@ if kontextText is "" then
 	set newFileName to chosenTyp & "-" & gegenstandText & "-" & todayDate & "." & fileExtension
 else
 	set kontextText to my sanitize(kontextText)
-	set newFileName to chosenTyp & "-" & gegenstandText & "-" & todayDate & "-" & kontextText & "." & fileExtension
+	set newFileName to chosenTyp & "-" & gegenstandText & "-" & kontextText & "-" & todayDate & "." & fileExtension
 end if
 
 -- Build new path and rename
 set newFilePath to parentFolder & "/" & newFileName
 
-do shell script "mv " & quoted form of filePath & " " & quoted form of newFilePath
+-- Refuse to overwrite an existing file
+if newFilePath is not filePath then
+	set targetExists to do shell script "[ -e " & quoted form of newFilePath & " ] && echo yes || echo no"
+	if targetExists is "yes" then
+		display alert "Datei existiert bereits:" message newFileName as critical
+		return
+	end if
+end if
+
+do shell script "mv -n " & quoted form of filePath & " " & quoted form of newFilePath
 
 display dialog "Datei umbenannt zu:" & return & return & newFileName with title "Datei umbenennen" buttons {"OK"} default button "OK"
