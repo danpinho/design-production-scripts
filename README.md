@@ -59,7 +59,7 @@ Built for InDesign, Illustrator, and macOS.
 | Script | Description |
 |--------|-------------|
 | [`general/create-folders.py`](general/create-folders.py) | Creates a folder hierarchy from a Markdown list — each `- item` becomes a folder, indentation (2 spaces) defines nesting |
-| [`general/rename-by-csv.py`](general/rename-by-csv.py) | Renames files in a folder based on a CSV mapping with `original_file` and `filename` columns — skips missing files and name conflicts |
+| [`general/rename-by-csv.py`](general/rename-by-csv.py) | Renames files in a folder based on a CSV mapping (`original_file`, `filename`; comma or semicolon) — skips missing files and name conflicts, supports `--dry-run` (`python3 rename-by-csv.py <csv> <folder> [--dry-run]`) |
 | [`general/csv-to-xml.py`](general/csv-to-xml.py) | Converts a CSV file to XML — each row becomes a `<Row>` element with child elements per column, UTF-8 encoded |
 | [`general/excel-titlecase.py`](general/excel-titlecase.py) | Converts a specified column in an Excel file to title case and saves the result as a new file |
 | [`general/image-exif-description.py`](general/image-exif-description.py) | Writes captions from a CSV (`filename`, `description`; comma or semicolon) into the EXIF `ImageDescription` field of JPEGs, which WordPress uses as the image caption on upload — saves copies to an output folder without re-encoding, keeping quality and existing camera metadata (`python3 image-exif-description.py <csv> <image-folder> <output-folder>`, requires `piexif`) |
