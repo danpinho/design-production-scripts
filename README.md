@@ -53,6 +53,7 @@ macOS automation scripts (AppleScript).
 
 | Script | Description |
 |--------|-------------|
+| [`create-folder-tree.applescript`](macos/create-folder-tree.applescript) | Creates a folder tree in a chosen location from an editable list of relative paths, preserving existing contents |
 | [`create-mailboxes.applescript`](macos/create-mailboxes.applescript) | Creates a mailbox tree in Mail.app from a list of `Parent/Child` paths — skips existing mailboxes and runs as a dry run unless passed `create` |
 | [`create-project-folder.applescript`](macos/create-project-folder.applescript) | Creates a numbered Adobe project folder (`CCCC-YYPPP`, e.g. `0001-26001`) with `Links/`, `PDFs/`, `Versionen/`, and `Zuarbeit/` subfolders, pre-filling the next free project number |
 | [`rename-file.applescript`](macos/rename-file.applescript) | Renames a single file to `typ-gegenstand[-kontext]-YYYY-MM-DD.ext` via interactive prompts, applying kebab-case, German umlaut transliteration, and today's ISO date without overwriting existing files |
