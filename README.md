@@ -9,7 +9,9 @@ Built for InDesign, Illustrator, and macOS.
 - **InDesign (`.jsx`)** — Copy into your InDesign `Scripts Panel` folder and run from **Window → Utilities → Scripts**.
 - **Illustrator (`.jsx`)** — Run via **File → Scripts → Other Script…**, or copy into Illustrator's `Presets/<locale>/Scripts` folder.
 - **macOS (`.applescript`)** — Open in Script Editor to run or export as an app/Quick Action, or run from the terminal with `osascript <script>`.
-- **Python (`.py`)** — Run with `python3 <script>`. Most use the standard library only; check the top of each script for optional dependencies (e.g. `piexif`, `openpyxl`).
+- **Python (`.py`)** — Check the settings and arguments in the tables below, then run `python3 <script> [arguments]`. Five scripts use only the standard library. The other two require packages you can install in a virtual environment.
+  - For Excel workbooks, run `python3 -m pip install pandas openpyxl`.
+  - For JPEG metadata, run `python3 -m pip install piexif`.
 - **Node (`general/csv-to-chart/`)** — Run `npm install` inside the folder; see its own [README](general/csv-to-chart/README.md).
 
 ## Scripts
@@ -24,10 +26,10 @@ Adobe InDesign scripts (ExtendScript/JSX and Python).
 | [`batch-export-interactive.jsx`](indesign/batch-export-interactive.jsx) | Batch-exports all `.indd` files in a selected folder to Interactive PDF — saves into a `PDF_Interactive/` subfolder |
 | [`batch-export-jpeg.jsx`](indesign/batch-export-jpeg.jsx) | Batch-exports all `.indd` files in a selected folder to JPEG (one file per page, high quality) — saves into a `JPEG/` subfolder |
 | [`clean-up-layers.jsx`](indesign/clean-up-layers.jsx) | Sorts all page items into three layers (Text, Images, Vectors) based on content type — useful for organizing old, unstructured documents |
-| [`export-web-print.jsx`](indesign/export-web-print.jsx) | Exports two PDFs at once — web-optimized (`-web.pdf`) for client delivery and high-res (`-print.pdf`) for print and mockups — saves to the project's `PDFs/` subfolder |
+| [`export-web-print.jsx`](indesign/export-web-print.jsx) | Requires InDesign PDF export presets named `Web` and `Print`. Their settings determine the quality of `<name>-web.pdf` and `<name>-print.pdf`, saved in `PDFs/` beside the document. |
 | [`md-to-text-frame.jsx`](indesign/md-to-text-frame.jsx) | Places the contents of a Markdown file into the selected text frame — opens a file picker and inserts the raw text |
-| [`rename-by-week.py`](indesign/rename-by-week.py) | Renames InDesign exports by ISO calendar week (German `KW` format, e.g. `2026-KW03`), sorted by modified date — adds a sequence suffix only when multiple files share a week ([docs](indesign/rename-by-week.md)) |
-| [`restructure-xml.py`](indesign/restructure-xml.py) | Restructures an XML file for InDesign import by extracting category values from rows into standalone elements |
+| [`rename-by-week.py`](indesign/rename-by-week.py) | **Renames every file in the folder in place**, including hidden files. Use a dedicated folder and check for name collisions first. Set `folder`, `starting_week`, `starting_year` and `files_per_week` in the script. It assigns ISO weeks in modification order, oldest first (e.g. `2026-KW03.jpg` or `2026-KW03-01.jpg` for multiple files per week). ([docs](indesign/rename-by-week.md)) |
+| [`restructure-xml.py`](indesign/restructure-xml.py) | Reads `input.xml` and writes `output.xml` in the working directory. Expects rows inside a `<Story>` element, each with a `<Kategorie>` child. Moves each distinct category before its first row and removes the field from all rows. |
 | [`save-version.jsx`](indesign/save-version.jsx) | Freezes the active document as the next numbered version — copies it to `Versionen/<name>-vNN.indd` and exports `PDFs/<name>-vNN.pdf` with a selectable PDF preset ([docs](indesign/save-version.md)) |
 | [`setup-layers.jsx`](indesign/setup-layers.jsx) | Sets up a standardized layer structure (Images, Vectors, Text) with assigned colors, renaming default layers if present |
 | [`xml-tags-to-styles.jsx`](indesign/xml-tags-to-styles.jsx) | Creates matching paragraph styles from all XML tags in the document — useful for bootstrapping an XML import workflow |
@@ -61,9 +63,9 @@ Cross-platform utilities — renaming, data conversion, image metadata, and char
 
 | Script | Description |
 |--------|-------------|
-| [`create-folders.py`](general/create-folders.py) | Creates a folder hierarchy from a Markdown list — each `- item` becomes a folder, indentation (2 spaces) defines nesting |
+| [`create-folders.py`](general/create-folders.py) | Place a UTF-8 `folders.md` beside the script. Each `- item` creates a folder under `output/` beside the script, with two spaces per nesting level. Edit `input_file` and `base_path` to change these paths. |
 | [`rename-by-csv.py`](general/rename-by-csv.py) | Renames files in a folder based on a CSV mapping (`original_file`, `filename`; comma or semicolon) — skips missing files and name conflicts, supports `--dry-run` (`python3 rename-by-csv.py <csv> <folder> [--dry-run]`) |
-| [`csv-to-xml.py`](general/csv-to-xml.py) | Converts a CSV file to XML — each row becomes a `<Row>` element with child elements per column, UTF-8 encoded |
-| [`excel-titlecase.py`](general/excel-titlecase.py) | Converts a specified column in an Excel file to title case and saves the result as a new file |
-| [`image-exif-description.py`](general/image-exif-description.py) | Writes captions from a CSV (`filename`, `description`) into the EXIF `ImageDescription` field of JPEGs without re-encoding — saves copies to an output folder (requires `piexif`) |
+| [`csv-to-xml.py`](general/csv-to-xml.py) | Converts a comma-separated UTF-8 CSV to XML, using headers as element names within each `<Row>`. Defaults to `Speisekarte-Grid view.csv` and `Speisekarte-Grid view.xml` in the working directory. Edit `csv_file` and `xml_file` to change them. |
+| [`excel-titlecase.py`](general/excel-titlecase.py) | Uses `pandas` and `openpyxl` to title-case one column and write the selected sheet to a new workbook. Replace the hardcoded `file_path` and `output_file_path` and set `sheet_name` and `column_name` before running. |
+| [`image-exif-description.py`](general/image-exif-description.py) | Requires `piexif`. Writes captions to the EXIF `ImageDescription` field of JPEG copies without re-encoding. Use a comma- or semicolon-separated CSV with `filename` and `description` columns. Run `python3 image-exif-description.py <descriptions.csv> <image-folder> <output-folder>`. |
 | [`csv-to-chart/`](general/csv-to-chart/) | Renders CSV data (`category`, `value` columns) as SVG bar charts using Observable Plot — single file (`chart.js`) or batch mode for all CSVs in a folder (`batch.js`) |
