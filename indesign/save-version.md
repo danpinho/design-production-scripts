@@ -66,6 +66,6 @@ renamed nor closed.
 ## Related
 
 - SOP "Arbeitsdateien versionieren":
-  `34 Konventionen/sop-arbeitsdateien-versionieren.md` (internal) — the rules
+  `00-09 System/03 Konventionen/sop-arbeitsdateien-versionieren.md` (internal) — the rules
   this script implements
 - `export-web-print.jsx` — web and print PDF in one run, same PDF presets
